@@ -1,0 +1,256 @@
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* Main container */
+main {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header img {
+    max-width: 100px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Headings */
+h1 {
+    color: #008080;
+    text-align: center;
+    font-size: 28px;
+    margin: 20px 0 10px 0;
+    font-weight: bold;
+}
+
+/* Paragraph */
+p {
+    color: #555;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+/* Fieldset styling */
+fieldset {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 20px;
+    margin: 20px 0;
+    background-color: #fafafa;
+}
+
+fieldset legend {
+    color: #008080;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 0 10px;
+}
+
+/* Form labels */
+label {
+    display: inline-block;
+    width: 160px;
+    margin: 8px 0;
+    font-weight: normal;
+    vertical-align: top;
+}
+
+/* Text and email inputs */
+input[type="text"],
+input[type="email"],
+input[type="date"] {
+    width: 250px;
+    padding: 6px 8px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+/* Input focus states */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="date"]:focus {
+    border-color: #008080;
+    outline: none;
+    background-color: #fffbf0;
+}
+
+/* Radio and checkbox inputs */
+input[type="radio"],
+input[type="checkbox"] {
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+/* Radio group */
+.radio-group {
+    margin: 15px 0;
+}
+
+.radio-group label {
+    display: inline-block;
+    width: auto;
+    margin-right: 20px;
+    font-weight: normal;
+}
+
+.radio-group input[type="radio"] {
+    margin-right: 5px;
+}
+
+/* Checkbox group */
+.checkbox-group {
+    margin: 15px 0;
+}
+
+.checkbox-group label {
+    display: block;
+    width: auto;
+    margin: 8px 0;
+    font-weight: normal;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+/* Select dropdown */
+select {
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+select:focus {
+    border-color: #008080;
+    outline: none;
+}
+
+/* Submit button */
+button[type="submit"],
+input[type="submit"] {
+    display: block;
+    margin: 25px auto 0;
+    padding: 10px 30px;
+    background-color: #008080;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+    background-color: #006666;
+}
+
+button[type="submit"]:active,
+input[type="submit"]:active {
+    background-color: #004d4d;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    color: #999;
+    font-size: 12px;
+}
+
+/* Container for form sections */
+.form-section {
+    margin: 20px 0;
+}
+
+/* Section title */
+.section-title {
+    color: #008080;
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+/* Error message */
+.error {
+    color: #d32f2f;
+    background-color: #ffebee;
+    padding: 12px 15px;
+    border: 1px solid #ffcdd2;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Success message */
+.success {
+    color: #388e3c;
+    background-color: #e8f5e9;
+    padding: 12px 15px;
+    border: 1px solid #c8e6c9;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    main {
+        padding: 20px;
+    }
+
+    label {
+        display: block;
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    select {
+        width: 100%;
+    }
+
+    .radio-group label {
+        display: block;
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 8px;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+}
