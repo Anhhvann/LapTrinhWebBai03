@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -139,14 +139,14 @@
             <dd>${user.email}</dd>
         </article>
 
-        <c:if test="${user.dateOfBirth != null && user.dateOfBirth != ''}">
+        <c:if test="${not empty user.dateOfBirth}">
             <article>
                 <dt>Ngày sinh:</dt>
                 <dd>${user.dateOfBirth}</dd>
             </article>
         </c:if>
 
-        <c:if test="${user.source != null && user.source != ''}">
+        <c:if test="${not empty user.source}">
             <article>
                 <dt>Bạn biết về chúng tôi từ:</dt>
                 <dd>${user.source}</dd>
@@ -156,28 +156,32 @@
         <article>
             <dt>Quan tâm nhận thông báo:</dt>
             <dd>
-                <c:if test="${user.interestedInAnnouncements}">
-                    <span class="status-yes">✓ Có</span>
-                </c:if>
-                <c:if test="${!user.interestedInAnnouncements}">
-                    <span class="status-no">✗ Không</span>
-                </c:if>
+                <c:choose>
+                    <c:when test="${user.interestedInAnnouncements}">
+                        <span class="status-yes">✓ Có</span>
+                    </c:when>
+                    <c:otherwise>
+                        <span class="status-no">✗ Không</span>
+                    </c:otherwise>
+                </c:choose>
             </dd>
         </article>
 
         <article>
             <dt>Nhận email thông báo:</dt>
             <dd>
-                <c:if test="${user.interestedInEmailAnnouncements}">
-                    <span class="status-yes">✓ Có</span>
-                </c:if>
-                <c:if test="${!user.interestedInEmailAnnouncements}">
-                    <span class="status-no">✗ Không</span>
-                </c:if>
+                <c:choose>
+                    <c:when test="${user.interestedInEmailAnnouncements}">
+                        <span class="status-yes">✓ Có</span>
+                    </c:when>
+                    <c:otherwise>
+                        <span class="status-no">✗ Không</span>
+                    </c:otherwise>
+                </c:choose>
             </dd>
         </article>
 
-        <c:if test="${user.preferredContact != null && user.preferredContact != ''}">
+        <c:if test="${not empty user.preferredContact}">
             <article>
                 <dt>Liên hệ qua:</dt>
                 <dd>
