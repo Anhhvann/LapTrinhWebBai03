@@ -1,13 +1,14 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Murach - Thank You</title>
+    <title>Murach - Cảm ơn bạn</title>
     <link rel="stylesheet" href="main.css" type="text/css">
     <style>
-        .thanks-container {
+        main {
             max-width: 600px;
             margin: 30px auto;
             background: #fff;
@@ -16,13 +17,30 @@
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
-        .thanks-container h1 {
+        main h1 {
             color: #008080;
             text-align: center;
             margin-bottom: 20px;
         }
 
-        .info-section {
+        .success-message {
+            background-color: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            color: #388e3c;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .icon-check {
+            color: #4caf50;
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        section {
             background-color: #fafafa;
             border: 1px solid #ddd;
             border-radius: 5px;
@@ -30,7 +48,7 @@
             margin: 20px 0;
         }
 
-        .info-row {
+        article {
             display: flex;
             justify-content: space-between;
             margin: 10px 0;
@@ -38,21 +56,23 @@
             padding-bottom: 10px;
         }
 
-        .info-row:last-child {
+        article:last-child {
             border-bottom: none;
         }
 
-        .info-label {
+        article dt {
             font-weight: bold;
             color: #555;
             width: 40%;
+            margin: 0;
         }
 
-        .info-value {
+        article dd {
             color: #333;
             word-break: break-all;
             width: 60%;
             text-align: right;
+            margin: 0;
         }
 
         .button-group {
@@ -78,98 +98,99 @@
             background-color: #006666;
         }
 
-        .success-message {
-            background-color: #e8f5e9;
-            border: 1px solid #c8e6c9;
-            color: #388e3c;
-            padding: 15px;
-            border-radius: 4px;
-            margin-bottom: 20px;
-            font-weight: bold;
+        .info-intro {
             text-align: center;
+            color: #666;
+            margin: 15px 0;
         }
 
-        .icon-check {
+        .status-yes {
             color: #4caf50;
-            font-size: 24px;
-            margin-right: 10px;
+        }
+
+        .status-no {
+            color: #d32f2f;
         }
     </style>
 </head>
 
 <body>
-<div class="thanks-container">
-    <div class="success-message">
+<header>
+    <img src="image/Murach_image.jpg" alt="Murach Logo">
+</header>
+
+<main>
+    <article class="success-message">
         <span class="icon-check">✓</span>Cảm ơn bạn đã đăng ký!
-    </div>
+    </article>
 
     <h1>Thông tin của bạn đã được lưu</h1>
 
-    <p style="text-align: center; color: #666;">Dưới đây là thông tin bạn vừa cung cấp:</p>
+    <p class="info-intro">Dưới đây là thông tin bạn vừa cung cấp:</p>
 
-    <div class="info-section">
-        <div class="info-row">
-            <span class="info-label">Tên:</span>
-            <span class="info-value">${user.firstName} ${user.lastName}</span>
-        </div>
+    <section>
+        <article>
+            <dt>Tên:</dt>
+            <dd>${user.firstName} ${user.lastName}</dd>
+        </article>
 
-        <div class="info-row">
-            <span class="info-label">Email:</span>
-            <span class="info-value">${user.email}</span>
-        </div>
+        <article>
+            <dt>Email:</dt>
+            <dd>${user.email}</dd>
+        </article>
 
         <c:if test="${user.dateOfBirth != null && user.dateOfBirth != ''}">
-            <div class="info-row">
-                <span class="info-label">Ngày sinh:</span>
-                <span class="info-value">${user.dateOfBirth}</span>
-            </div>
+            <article>
+                <dt>Ngày sinh:</dt>
+                <dd>${user.dateOfBirth}</dd>
+            </article>
         </c:if>
 
         <c:if test="${user.source != null && user.source != ''}">
-            <div class="info-row">
-                <span class="info-label">Bạn biết về chúng tôi từ:</span>
-                <span class="info-value">${user.source}</span>
-            </div>
+            <article>
+                <dt>Bạn biết về chúng tôi từ:</dt>
+                <dd>${user.source}</dd>
+            </article>
         </c:if>
 
-        <div class="info-row">
-            <span class="info-label">Quan tâm nhận thông báo:</span>
-            <span class="info-value">
+        <article>
+            <dt>Quan tâm nhận thông báo:</dt>
+            <dd>
                 <c:if test="${user.interestedInAnnouncements}">
-                    <span style="color: #4caf50;">✓ Có</span>
+                    <span class="status-yes">✓ Có</span>
                 </c:if>
                 <c:if test="${!user.interestedInAnnouncements}">
-                    <span style="color: #d32f2f;">✗ Không</span>
+                    <span class="status-no">✗ Không</span>
                 </c:if>
-            </span>
-        </div>
+            </dd>
+        </article>
 
-        <div class="info-row">
-            <span class="info-label">Nhận email thông báo:</span>
-            <span class="info-value">
+        <article>
+            <dt>Nhận email thông báo:</dt>
+            <dd>
                 <c:if test="${user.interestedInEmailAnnouncements}">
-                    <span style="color: #4caf50;">✓ Có</span>
+                    <span class="status-yes">✓ Có</span>
                 </c:if>
                 <c:if test="${!user.interestedInEmailAnnouncements}">
-                    <span style="color: #d32f2f;">✗ Không</span>
+                    <span class="status-no">✗ Không</span>
                 </c:if>
-            </span>
-        </div>
+            </dd>
+        </article>
 
         <c:if test="${user.preferredContact != null && user.preferredContact != ''}">
-            <div class="info-row">
-                <span class="info-label">Liên hệ qua:</span>
-                <span class="info-value">
+            <article>
+                <dt>Liên hệ qua:</dt>
+                <dd>
                     <c:choose>
                         <c:when test="${user.preferredContact == 'email'}">Email hoặc thư</c:when>
                         <c:when test="${user.preferredContact == 'emailonly'}">Chỉ email</c:when>
                         <c:when test="${user.preferredContact == 'post'}">Thư</c:when>
                         <c:otherwise>${user.preferredContact}</c:otherwise>
                     </c:choose>
-                </span>
-            </div>
+                </dd>
+            </article>
         </c:if>
-    </div>
+    </section>
 
     <p style="text-align: center; margin: 20px 0; color: #666;">
         Để đăng ký một email khác, vui lòng nhấn nút "Quay lại" hoặc sử dụng nút Back trong trình duyệt.
@@ -181,8 +202,11 @@
             <input type="submit" value="← Quay lại" class="return-btn">
         </form>
     </div>
-</div>
+</main>
 
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<footer>
+    &copy; 2025 Murach Publishing. All rights reserved.
+</footer>
+
 </body>
 </html>
